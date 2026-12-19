@@ -9,6 +9,8 @@ import org.apache.kafka.streams.TestOutputTopic;
 import org.apache.kafka.streams.TopologyTestDriver;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import ru.cu.TransferStreamsApp.Config;
 
 import java.nio.file.Path;
@@ -16,13 +18,28 @@ import java.util.List;
 import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TransferStreamsAppTest {
 
     @Test
-    void postsEachTransferOnceAndPublishesEveryBalanceChange(@TempDir Path stateDir) {
-        Config config = new Config("localhost:9092", "transfers", "test", "at_least_once");
+    void rejectsUnknownGuarantee() {
+        Config config = new Config("localhost:9092", "transfers", "test", "unknown");
+        assertThrows(IllegalArgumentException.class, () -> TransferStreamsApp.streamsProperties(config));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "at_least_once, at_least_once",
+        "exactly_once, exactly_once_v2"
+    })
+    void postsEachTransferOnceAndPublishesEveryBalanceChange(String guarantee, String expectedMode,
+                                                             @TempDir Path stateDir) {
+        Config config = new Config("localhost:9092", "transfers", "test", guarantee);
         Properties props = TransferStreamsApp.streamsProperties(config);
+
+        assertEquals(expectedMode, props.getProperty(StreamsConfig.PROCESSING_GUARANTEE_CONFIG));
+
         props.put(StreamsConfig.STATE_DIR_CONFIG, stateDir.toString());
 
         try (TopologyTestDriver driver = new TopologyTestDriver(TransferStreamsApp.buildTopology(config), props)) {

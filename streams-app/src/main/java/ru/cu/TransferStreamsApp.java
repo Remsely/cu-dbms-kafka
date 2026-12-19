@@ -103,6 +103,13 @@ public class TransferStreamsApp {
         props.put(StreamsConfig.APPLICATION_ID_CONFIG, "transfers-" + config.outputPrefix());
         props.put(StreamsConfig.BOOTSTRAP_SERVERS_CONFIG, config.bootstrap());
         // Остальные настройки приложения – раздел 5 задания.
+        String guarantee = switch (config.guarantee()) {
+            case "at_least_once" -> StreamsConfig.AT_LEAST_ONCE;
+            case "exactly_once" -> StreamsConfig.EXACTLY_ONCE_V2;
+            default -> throw new IllegalArgumentException("Неизвестный режим обработки: " + config.guarantee());
+        };
+        props.put(StreamsConfig.PROCESSING_GUARANTEE_CONFIG, guarantee);
+        props.put(StreamsConfig.COMMIT_INTERVAL_MS_CONFIG, 1_000L);
         props.put(StreamsConfig.REPLICATION_FACTOR_CONFIG, 3);
         props.put(StreamsConfig.topicPrefix(TopicConfig.MIN_IN_SYNC_REPLICAS_CONFIG), "2");
         return props;
