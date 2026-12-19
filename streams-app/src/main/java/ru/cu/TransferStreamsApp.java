@@ -4,15 +4,20 @@ import org.apache.kafka.common.TopicPartition;
 import org.apache.kafka.common.config.TopicConfig;
 import org.apache.kafka.common.serialization.Serdes;
 import org.apache.kafka.streams.KafkaStreams;
+import org.apache.kafka.streams.KeyValue;
 import org.apache.kafka.streams.StreamsBuilder;
 import org.apache.kafka.streams.StreamsConfig;
 import org.apache.kafka.streams.Topology;
 import org.apache.kafka.streams.kstream.Consumed;
+import org.apache.kafka.streams.kstream.Grouped;
 import org.apache.kafka.streams.kstream.KStream;
+import org.apache.kafka.streams.kstream.Materialized;
 import org.apache.kafka.streams.kstream.Produced;
 import org.apache.kafka.streams.processor.StateRestoreListener;
+import org.apache.kafka.streams.state.Stores;
 
 import java.time.Duration;
+import java.util.List;
 import java.util.Properties;
 import java.util.concurrent.CountDownLatch;
 
@@ -58,6 +63,11 @@ public class TransferStreamsApp {
 
     public static void main(String[] args) throws InterruptedException {
         Config config = Config.fromEnv();
+        if (args.length == 1 && args[0].equals("--describe")) {
+            System.out.println(buildTopology(config).describe());
+            return;
+        }
+
         System.out.println("Запуск: " + config);
 
         KafkaStreams streams = new KafkaStreams(buildTopology(config), streamsProperties(config));
@@ -101,7 +111,20 @@ public class TransferStreamsApp {
     static Topology buildTopology(Config config) {
         StreamsBuilder builder = new StreamsBuilder();
         // Топология сервиса – раздел 4 задания.
-        uniqueTransfers(builder, config);
+        KStream<String, Posting> postings = uniqueTransfers(builder, config)
+                .flatMap(TransferStreamsApp::postings);
+
+        postings.mapValues(Posting::format)
+                .to(config.ledgerTopic(), Produced.with(Serdes.String(), Serdes.String()));
+
+        postings.mapValues(Posting::amount)
+                .groupByKey(Grouped.with("by-account", Serdes.String(), Serdes.Long()))
+                .reduce(Long::sum, Materialized.<String, Long>as(Stores.persistentKeyValueStore("balances"))
+                        .withCachingDisabled())
+                .toStream()
+                .mapValues(balance -> Long.toString(balance))
+                .to(config.balancesTopic(), Produced.with(Serdes.String(), Serdes.String()));
+
         return builder.build();
     }
 
@@ -117,5 +140,20 @@ public class TransferStreamsApp {
 
         return transfers.filterNot((id, transfer) -> transfer.duplicate())
                 .mapValues(TransferDeduplicator.Result::value);
+    }
+
+    private record Posting(String transferId, long amount) {
+        String format() {
+            return transferId + " " + (amount > 0 ? "+" : "") + amount;
+        }
+    }
+
+    private static List<KeyValue<String, Posting>> postings(String id, String transfer) {
+        String[] fields = transfer.split(" ");
+        long amount = Long.parseLong(fields[2]);
+        return List.of(
+            KeyValue.pair(fields[0], new Posting(id, -amount)),
+            KeyValue.pair(fields[1], new Posting(id, amount))
+        );
     }
 }
