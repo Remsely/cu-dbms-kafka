@@ -1,17 +1,19 @@
-2026-12-19T17:06:57Z → Проверяю топик transfers
-2026-12-19T17:07:00Z   Topic: transfers	TopicId: tmpm-w1FRZu2VZxsfrnJww	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1,retention.bytes=-1
-2026-12-19T17:07:02Z → Отправляю набор со скоростью не выше 50 записей/с (около 179 с)
-2026-12-19T17:07:23Z   отправлено 1000 из 8949
-2026-12-19T17:07:44Z   отправлено 2000 из 8949
-2026-12-19T17:07:44Z docker kill hw-transfers-alos-streams-1
-2026-12-19T17:08:00Z docker start hw-transfers-alos-streams-1
-2026-12-19T17:08:06Z   отправлено 3000 из 8949
-2026-12-19T17:08:27Z   отправлено 4000 из 8949
-2026-12-19T17:08:48Z   отправлено 5000 из 8949
-2026-12-19T17:09:09Z   отправлено 6000 из 8949
-2026-12-19T17:09:09Z docker kill hw-transfers-alos-streams-1
-2026-12-19T17:09:24Z docker start hw-transfers-alos-streams-1
-2026-12-19T17:09:29Z   отправлено 7000 из 8949
-2026-12-19T17:09:49Z   отправлено 8000 из 8949
-2026-12-19T17:10:09Z   отправлено 8949 из 8949
-2026-12-19T17:10:12Z ✓ Готово за 187 с; в топике transfers записей: 8949
+2026-12-19T17:47:16Z Starting generator
+→ Проверяю топик transfers
+  Topic: transfers	TopicId: XMQpcVimTTywsrtAfYV5dQ	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1,retention.bytes=-1
+→ Отправляю набор со скоростью не выше 50 записей/с (около 179 с)
+  отправлено 1000 из 8949
+2026-12-19T17:48:01Z docker kill hw-transfers-alos-streams-1
+  отправлено 2000 из 8949
+2026-12-19T17:48:16Z docker start hw-transfers-alos-streams-1
+  отправлено 3000 из 8949
+  отправлено 4000 из 8949
+  отправлено 5000 из 8949
+2026-12-19T17:49:16Z docker kill hw-transfers-alos-streams-1
+  отправлено 6000 из 8949
+2026-12-19T17:49:32Z docker start hw-transfers-alos-streams-1
+  отправлено 7000 из 8949
+  отправлено 8000 из 8949
+  отправлено 8949 из 8949
+✓ Готово за 186 с; в топике transfers записей: 8949
+2026-12-19T17:50:28Z Generator finished

@@ -17,10 +17,19 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Properties;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TransferStreamsAppTest {
+
+    @Test
+    void checksOutputPrefixLength() {
+        String prefix = "a".repeat(214);
+        assertDoesNotThrow(() -> new Config("localhost:9092", "transfers", prefix, "exactly_once"));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Config("localhost:9092", "transfers", prefix + "a", "exactly_once"));
+    }
 
     @Test
     void rejectsUnknownGuarantee() {

@@ -1,2 +1,2 @@
-checked_at=2026-12-19T17:12:50Z
-ledger_read_uncommitted=17174
+checked_at=2026-12-19T17:53:20Z
+ledger_read_uncommitted=17315

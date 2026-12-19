@@ -2,8 +2,9 @@
 set -eu
 
 prefix=${1:-}
-if [ "$#" -ne 1 ] || [ -z "$prefix" ] || [ "${#prefix}" -gt 238 ]; then
-    echo "Usage: create-topics.sh <prefix>" >&2
+max_prefix_length=214
+if [ "$#" -ne 1 ] || [ -z "$prefix" ] || [ "${#prefix}" -gt "$max_prefix_length" ]; then
+    echo "Usage: create-topics.sh <prefix> (max $max_prefix_length characters)" >&2
     exit 2
 fi
 

@@ -1,3 +1,3 @@
-[2026-12-19 17:13:08,437] ERROR Error processing message, terminating consumer process:  (org.apache.kafka.tools.consumer.ConsoleConsumer)
+[2026-12-19 17:53:23,189] ERROR Error processing message, terminating consumer process:  (org.apache.kafka.tools.consumer.ConsoleConsumer)
 org.apache.kafka.common.errors.TimeoutException
-Processed a total of 982 messages
+Processed a total of 969 messages

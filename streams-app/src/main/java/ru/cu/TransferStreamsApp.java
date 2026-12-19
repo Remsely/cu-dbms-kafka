@@ -36,6 +36,14 @@ public class TransferStreamsApp {
 
     record Config(String bootstrap, String inputTopic, String outputPrefix, String guarantee) {
 
+        private static final int MAX_PREFIX_LENGTH = 214;
+
+        Config {
+            if (outputPrefix.length() > MAX_PREFIX_LENGTH) {
+                throw new IllegalArgumentException("OUTPUT_PREFIX must not exceed " + MAX_PREFIX_LENGTH + " characters");
+            }
+        }
+
         static Config fromEnv() {
             return new Config(
                 env("BOOTSTRAP", "kafka-1:9092,kafka-2:9092,kafka-3:9092"),
