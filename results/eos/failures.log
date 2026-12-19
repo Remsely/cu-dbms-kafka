@@ -1,0 +1,17 @@
+2026-12-19T17:06:39Z → Проверяю топик transfers
+2026-12-19T17:06:41Z   Topic: transfers	TopicId: XuKXhm_oTr-wnCv1tleQOA	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1,retention.bytes=-1
+2026-12-19T17:06:43Z → Отправляю набор со скоростью не выше 50 записей/с (около 179 с)
+2026-12-19T17:07:04Z   отправлено 1000 из 8949
+2026-12-19T17:07:25Z   отправлено 2000 из 8949
+2026-12-19T17:07:25Z docker kill hw-transfers-eos-streams-1
+2026-12-19T17:07:41Z docker start hw-transfers-eos-streams-1
+2026-12-19T17:07:46Z   отправлено 3000 из 8949
+2026-12-19T17:08:08Z   отправлено 4000 из 8949
+2026-12-19T17:08:29Z   отправлено 5000 из 8949
+2026-12-19T17:08:50Z   отправлено 6000 из 8949
+2026-12-19T17:08:50Z docker kill hw-transfers-eos-streams-1
+2026-12-19T17:09:05Z docker start hw-transfers-eos-streams-1
+2026-12-19T17:09:10Z   отправлено 7000 из 8949
+2026-12-19T17:09:31Z   отправлено 8000 из 8949
+2026-12-19T17:09:50Z   отправлено 8949 из 8949
+2026-12-19T17:09:52Z ✓ Готово за 187 с; в топике transfers записей: 8949
